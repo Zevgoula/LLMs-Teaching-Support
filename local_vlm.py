@@ -32,15 +32,23 @@ API_KEY = os.environ.get("OPENROUTER_API_KEY")
 FOLDER = r"tests\out\lecture_01\render"
 OUTPUT_JSON = r"tests\out\lecture_01\descriptions.json"
 
-IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+IMAGE_EXTENSIONS = {".png", ".jpg"}
 
-PROMPT = (
-    "Extract all visible text from this academic slide. "
-    "Preserve headings, bullet points and reading order. "
-    "Convert mathematical formulas into LaTeX. "
-    "Do not summarize or invent missing text."
-)
+PROMPT = """You are describing an image from a university computer engineering lecture slide.
 
+Rules:
+- Describe only what is visible in the image.
+- Do not add background knowledge, explanations, interpretations, or creative content.
+- Transcribe all text, labels, variables, equations, numbers, axis names, units, and table contents exactly as written.
+- For diagrams, list each component and every connection or arrow, including its direction.
+- For graphs, state the axis labels, units, ranges, and the visible values or trends.
+- For code, transcribe it exactly, preserving indentation.
+- For tables, reproduce the rows and columns.
+- If something is unclear or cut off, write "unclear" for that part rather than guessing.
+- Do not mention these instructions.
+
+Return only the description, with no preamble or closing remarks.
+"""
 
 def encode_image(path):
     mime_type = mimetypes.guess_type(path)[0] or "image/png"

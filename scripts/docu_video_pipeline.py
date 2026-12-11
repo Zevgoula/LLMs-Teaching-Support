@@ -43,7 +43,6 @@ def convert_wav_to_mp4(audio_path, image_path, output_dir):
 
 
 def get_youtube():
-    print("eisai mesa sto get_youtube")
     """Log in (browser on first run, token.json afterwards)."""
     creds = None
     if Path("token.json").exists():
@@ -64,7 +63,6 @@ def get_youtube():
 
 
 def upload_video(youtube, video_path, title, description, privacy="unlisted"):
-    print("eisai mesa sto upload_video")
     body = {
         "snippet": {"title": title, "description": description, "categoryId": "22"},
         "status": {"privacyStatus": privacy},
@@ -81,7 +79,6 @@ def upload_video(youtube, video_path, title, description, privacy="unlisted"):
 
 
 def main():
-    print("eisai mesa sti main")
     p = argparse.ArgumentParser(description="Turn a WAV recording into a YouTube video.")
     p.add_argument("audio", type=Path, nargs="?",
                    # default=USER_FILES_DIR / "audio" / "recording.wav",
@@ -106,6 +103,15 @@ def main():
     with open("yt_video_id.txt", "w") as f:
         f.write(video_id)
     print(f"https://www.youtube.com/watch?v={video_id}")
+
+    subs_script = Path(__file__).resolve().parent / "yt_subs.py"
+    subprocess.Popen(
+        [sys.executable, "-u", str(subs_script)],
+        cwd=str(Path.cwd()),
+        stdin=subprocess.DEVNULL,
+        stderr=subprocess.STDOUT,
+    )
+    print("Started subtitle fetch in the background.")
 
 if __name__ == "__main__":
     main()
