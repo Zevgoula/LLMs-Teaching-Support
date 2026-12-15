@@ -12,19 +12,19 @@ ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFm
 Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
   Duration: N/A, bitrate: N/A
   Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
-[aist#1:0/pcm_s16le @ 000001dac497c0c0] Guessed Channel Layout: mono
-Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\recording.wav':
-  Duration: 00:00:54.02, bitrate: 768 kb/s
+[aist#1:0/pcm_s16le @ 000001be94991580] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_01.wav':
+  Duration: 00:00:19.97, bitrate: 768 kb/s
   Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
 Stream mapping:
   Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
   Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 000001dac49d1a00] using SAR=2766/2771
-[libx264 @ 000001dac49d1a00] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
-[libx264 @ 000001dac49d1a00] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
-[libx264 @ 000001dac49d1a00] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
-Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4':
+[libx264 @ 000001be949b4080] using SAR=2766/2771
+[libx264 @ 000001be949b4080] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000001be949b4080] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 000001be949b4080] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4':
   Metadata:
     encoder         : Lavf61.7.100
   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
@@ -35,23 +35,23 @@ Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\u
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
       Metadata:
         encoder         : Lavc61.19.100 aac
-frame=   30 fps=0.0 q=17.0 size=     256KiB time=00:00:15.97 bitrate= 131.3kbits/s speed=30.2x    frame=   50 fps= 48 q=17.0 size=     768KiB time=00:00:39.46 bitrate= 159.4kbits/s speed=  38x    [mp4 @ 000001dac4964bc0] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 000001dac4964ac0] video:2KiB audio:1224KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.002965%
-frame=   77 fps= 55 q=-1.0 Lsize=    1239KiB time=00:00:54.01 bitrate= 187.8kbits/s speed=38.9x    
-[libx264 @ 000001dac49d1a00] frame I:1     Avg QP:37.00  size:   199
-[libx264 @ 000001dac49d1a00] frame P:76    Avg QP:17.11  size:    18
-[libx264 @ 000001dac49d1a00] mb I  I16..4: 100.0%  0.0%  0.0%
-[libx264 @ 000001dac49d1a00] mb P  I16..4:  1.3%  0.0%  0.0%  P16..4:  0.6%  0.0%  0.0%  0.0%  0.0%    skip:98.1%
-[libx264 @ 000001dac49d1a00] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
-[libx264 @ 000001dac49d1a00] i16 v,h,dc,p: 92%  0%  8%  0%
-[libx264 @ 000001dac49d1a00] i8c dc,h,v,p: 96%  4%  0%  0%
-[libx264 @ 000001dac49d1a00] kb/s:0.16
-[aac @ 000001dac49b81c0] Qavg: 40518.590
-wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4
-Loaded credentials from token.json
-Refreshed credentials
-https://www.youtube.com/watch?v=lSIO-d2X55A
+frame=   18 fps=0.0 q=17.0 size=     256KiB time=00:00:12.30 bitrate= 170.4kbits/s speed=23.8x    [mp4 @ 000001be949d5b00] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001be949d5a00] video:2KiB audio:439KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.250047%
+frame=   37 fps=0.0 q=-1.0 Lsize=     446KiB time=00:00:19.96 bitrate= 183.0kbits/s speed=28.7x    
+[libx264 @ 000001be949b4080] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 000001be949b4080] frame P:36    Avg QP:17.22  size:    22
+[libx264 @ 000001be949b4080] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 000001be949b4080] mb P  I16..4:  2.8%  0.0%  0.0%  P16..4:  0.7%  0.0%  0.0%  0.0%  0.0%    skip:96.5%
+[libx264 @ 000001be949b4080] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
+[libx264 @ 000001be949b4080] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 000001be949b4080] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 000001be949b4080] kb/s:0.22
+[aac @ 000001be94b59300] Qavg: 36081.023
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 1: https://www.youtube.com/watch?v=UQ344nKJrUY
 Started subtitle fetch in the background.
+2026-12-15 14:16:38 YouTube is blocking requests from this IP. Stopping.
 ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
   built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
   configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
@@ -66,19 +66,19 @@ ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFm
 Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
   Duration: N/A, bitrate: N/A
   Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
-[aist#1:0/pcm_s16le @ 00000229e204c0c0] Guessed Channel Layout: mono
-Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\recording.wav':
-  Duration: 00:00:47.96, bitrate: 768 kb/s
+[aist#1:0/pcm_s16le @ 000001960ec01580] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_02.wav':
+  Duration: 00:00:08.87, bitrate: 768 kb/s
   Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
 Stream mapping:
   Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
   Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 00000229e20a1a00] using SAR=2766/2771
-[libx264 @ 00000229e20a1a00] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
-[libx264 @ 00000229e20a1a00] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
-[libx264 @ 00000229e20a1a00] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
-Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4':
+[libx264 @ 000001960ec24080] using SAR=2766/2771
+[libx264 @ 000001960ec24080] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000001960ec24080] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 000001960ec24080] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4':
   Metadata:
     encoder         : Lavf61.7.100
   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
@@ -89,23 +89,23 @@ Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\u
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
       Metadata:
         encoder         : Lavc61.19.100 aac
-frame=   30 fps=0.0 q=17.0 size=     256KiB time=00:00:15.78 bitrate= 132.9kbits/s speed=  31x    frame=   50 fps= 48 q=17.0 size=     768KiB time=00:00:40.06 bitrate= 157.0kbits/s speed=38.8x    [mp4 @ 00000229e2034bc0] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 00000229e2034ac0] video:2KiB audio:1080KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.011884%
-frame=   57 fps= 47 q=-1.0 Lsize=    1093KiB time=00:00:47.95 bitrate= 186.7kbits/s speed=39.7x    
-[libx264 @ 00000229e20a1a00] frame I:1     Avg QP:37.00  size:   199
-[libx264 @ 00000229e20a1a00] frame P:56    Avg QP:17.14  size:    19
-[libx264 @ 00000229e20a1a00] mb I  I16..4: 100.0%  0.0%  0.0%
-[libx264 @ 00000229e20a1a00] mb P  I16..4:  1.8%  0.0%  0.0%  P16..4:  0.6%  0.0%  0.0%  0.0%  0.0%    skip:97.6%
-[libx264 @ 00000229e20a1a00] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
-[libx264 @ 00000229e20a1a00] i16 v,h,dc,p: 92%  0%  8%  0%
-[libx264 @ 00000229e20a1a00] i8c dc,h,v,p: 96%  4%  0%  0%
-[libx264 @ 00000229e20a1a00] kb/s:0.18
-[aac @ 00000229e2088280] Qavg: 49826.105
-wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4
-Loaded credentials from token.json
-Refreshed credentials
-https://www.youtube.com/watch?v=4cmoVRv16eg
+[mp4 @ 000001960ec45b00] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001960ec45a00] video:1KiB audio:212KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.469200%
+frame=    8 fps=0.0 q=-1.0 Lsize=     216KiB time=00:00:08.00 bitrate= 221.4kbits/s speed=  32x    
+[libx264 @ 000001960ec24080] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 000001960ec24080] frame P:7     Avg QP:18.14  size:    55
+[libx264 @ 000001960ec24080] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 000001960ec24080] mb P  I16..4: 13.6%  0.0%  0.0%  P16..4:  2.0%  0.0%  0.0%  0.0%  0.0%    skip:84.5%
+[libx264 @ 000001960ec24080] coded y,uvDC,uvAC intra: 0.0% 0.2% 0.0% inter: 0.0% 0.6% 0.0%
+[libx264 @ 000001960ec24080] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 000001960ec24080] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 000001960ec24080] kb/s:0.58
+[aac @ 000001960ec70800] Qavg: 26754.838
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 2: https://www.youtube.com/watch?v=-qCRLOlVE2g
 Started subtitle fetch in the background.
+2026-12-15 14:16:45 YouTube is blocking requests from this IP. Stopping.
 ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
   built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
   configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
@@ -120,18 +120,124 @@ ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFm
 Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
   Duration: N/A, bitrate: N/A
   Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
-[aist#1:0/pcm_s16le @ 000002d996b4bc40] Guessed Channel Layout: mono
-Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\recording.wav':
-  Duration: 00:01:19.19, bitrate: 768 kb/s
+[aist#1:0/pcm_s16le @ 000001e513761580] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_01.wav':
+  Duration: 00:00:19.97, bitrate: 768 kb/s
   Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
 Stream mapping:
   Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
   Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 000002d996ab5880] using SAR=2766/2771
-[libx264 @ 000002d996ab5880] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
-[libx264 @ 000002d996ab5880] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
-[libx264 @ 000002d996ab5880] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+[libx264 @ 000001e513784080] using SAR=2766/2771
+[libx264 @ 000001e513784080] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000001e513784080] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 000001e513784080] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+frame=   30 fps=0.0 q=17.0 size=     256KiB time=00:00:16.29 bitrate= 128.7kbits/s speed=32.1x    [mp4 @ 000001e5137a5b00] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001e5137a5a00] video:2KiB audio:446KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.232684%
+frame=   37 fps=0.0 q=-1.0 Lsize=     453KiB time=00:00:19.96 bitrate= 185.8kbits/s speed=33.8x    
+[libx264 @ 000001e513784080] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 000001e513784080] frame P:36    Avg QP:17.22  size:    22
+[libx264 @ 000001e513784080] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 000001e513784080] mb P  I16..4:  2.8%  0.0%  0.0%  P16..4:  0.7%  0.0%  0.0%  0.0%  0.0%    skip:96.5%
+[libx264 @ 000001e513784080] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
+[libx264 @ 000001e513784080] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 000001e513784080] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 000001e513784080] kb/s:0.22
+[aac @ 000001e5138c9f40] Qavg: 40390.051
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 1: https://www.youtube.com/watch?v=R2y6FEvq6lo
+Started subtitle fetch in the background.
+2026-12-15 14:19:02 YouTube is blocking requests from this IP. Stopping.
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 000002223e941580] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_02.wav':
+  Duration: 00:00:12.46, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 000002223e964080] using SAR=2766/2771
+[libx264 @ 000002223e964080] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000002223e964080] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 000002223e964080] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 000002223e985b00] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000002223e985a00] video:1KiB audio:278KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.411660%
+frame=   25 fps=0.0 q=-1.0 Lsize=     284KiB time=00:00:12.45 bitrate= 186.6kbits/s speed=30.1x    
+[libx264 @ 000002223e964080] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 000002223e964080] frame P:24    Avg QP:17.33  size:    27
+[libx264 @ 000002223e964080] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 000002223e964080] mb P  I16..4:  4.1%  0.0%  0.0%  P16..4:  0.9%  0.0%  0.0%  0.0%  0.0%    skip:95.0%
+[libx264 @ 000002223e964080] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.5% 0.0%
+[libx264 @ 000002223e964080] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 000002223e964080] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 000002223e964080] kb/s:0.27
+[aac @ 000002223eaab2c0] Qavg: 46401.629
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 2: https://www.youtube.com/watch?v=beMngpwJxRc
+Started subtitle fetch in the background.
+2026-12-15 14:19:14 YouTube is blocking requests from this IP. Stopping.
+ --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 00000139a3e0bc40] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\recording.wav':
+  Duration: 00:00:32.43, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 00000139a3d75880] using SAR=2766/2771
+[libx264 @ 00000139a3d75880] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000139a3d75880] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 00000139a3d75880] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
 Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4':
   Metadata:
     encoder         : Lavf61.7.100
@@ -143,22 +249,350 @@ Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\u
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
       Metadata:
         encoder         : Lavc61.19.100 aac
-frame=   30 fps=0.0 q=17.0 size=     256KiB time=00:00:20.18 bitrate= 103.9kbits/s speed=38.8x    frame=   50 fps= 49 q=17.0 size=    1024KiB time=00:00:46.65 bitrate= 179.8kbits/s speed=45.5x    frame=   80 fps= 52 q=17.0 size=    1536KiB time=00:01:11.29 bitrate= 176.5kbits/s speed=  46x    [mp4 @ 000002d996a9db40] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 000002d996a91980] video:2KiB audio:1842KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.937650%
-frame=   97 fps= 57 q=-1.0 Lsize=    1862KiB time=00:01:19.18 bitrate= 192.6kbits/s speed=46.6x    
-[libx264 @ 000002d996ab5880] frame I:1     Avg QP:37.00  size:   199
-[libx264 @ 000002d996ab5880] frame P:96    Avg QP:17.08  size:    17
-[libx264 @ 000002d996ab5880] mb I  I16..4: 100.0%  0.0%  0.0%
-[libx264 @ 000002d996ab5880] mb P  I16..4:  1.0%  0.0%  0.0%  P16..4:  0.5%  0.0%  0.0%  0.0%  0.0%    skip:98.4%
-[libx264 @ 000002d996ab5880] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
-[libx264 @ 000002d996ab5880] i16 v,h,dc,p: 92%  0%  8%  0%
-[libx264 @ 000002d996ab5880] i8c dc,h,v,p: 96%  4%  0%  0%
-[libx264 @ 000002d996ab5880] kb/s:0.15
-[aac @ 000002d996cf6800] Qavg: 35763.492
+frame=   30 fps=0.0 q=17.0 size=     256KiB time=00:00:16.85 bitrate= 124.5kbits/s speed=32.5x    [mp4 @ 00000139a3d5db40] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000139a3d51980] video:2KiB audio:730KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.098243%
+frame=   57 fps=0.0 q=-1.0 Lsize=     740KiB time=00:00:32.42 bitrate= 186.9kbits/s speed=38.6x    
+[libx264 @ 00000139a3d75880] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 00000139a3d75880] frame P:56    Avg QP:17.14  size:    19
+[libx264 @ 00000139a3d75880] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 00000139a3d75880] mb P  I16..4:  1.8%  0.0%  0.0%  P16..4:  0.6%  0.0%  0.0%  0.0%  0.0%    skip:97.6%
+[libx264 @ 00000139a3d75880] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.4% 0.0%
+[libx264 @ 00000139a3d75880] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 00000139a3d75880] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 00000139a3d75880] kb/s:0.18
+[aac @ 00000139a3f1cc00] Qavg: 41714.203
 wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\recording.mp4
-Loaded credentials from token.json
-Refreshed credentials
-https://www.youtube.com/watch?v=ERx3GeEMQW8
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Traceback (most recent call last):
+  File "C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\scripts\docu_video_pipeline.py", line 184, in <module>
+    main()
+  File "C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\scripts\docu_video_pipeline.py", line 169, in main
+    part_num = part_number_from_title(title_on_yt)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\scripts\docu_video_pipeline.py", line 114, in part_number_from_title
+    raise RuntimeError(f"Expected one 'part_NN' in title, got: {title!r}")
+RuntimeError: Expected one 'part_NN' in title, got: 'Recording - recording'
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 00000251548f1800] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_01.wav':
+  Duration: 00:00:02.30, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 00000251549351c0] using SAR=2766/2771
+[libx264 @ 00000251549351c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000251549351c0] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 00000251549351c0] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 00000251548fd900] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000251548f1c00] video:1KiB audio:47KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.775364%
+frame=    2 fps=0.0 q=-1.0 Lsize=      49KiB time=00:00:01.98 bitrate= 204.2kbits/s speed=  21x    
+[libx264 @ 00000251549351c0] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 00000251549351c0] frame P:1     Avg QP:19.00  size:   301
+[libx264 @ 00000251549351c0] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 00000251549351c0] mb P  I16..4: 95.0%  0.0%  0.0%  P16..4:  5.0%  0.0%  0.0%  0.0%  0.0%    skip: 0.0%
+[libx264 @ 00000251549351c0] coded y,uvDC,uvAC intra: 0.0% 0.2% 0.0% inter: 4.2% 75.0% 0.0%
+[libx264 @ 00000251549351c0] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 00000251549351c0] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 00000251549351c0] kb/s:2.00
+[aac @ 0000025154957b40] Qavg: 46970.113
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 1: https://www.youtube.com/watch?v=qw4_85xV3Xs
 Started subtitle fetch in the background.
-2026-12-11 16:56:15 Video still processing, checking again later...
-2026-12-11 16:58:16 Transcript saved to yt_transcript.txt
+2026-12-15 14:42:56 YouTube is blocking requests from this IP. Stopping.
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 0000024fa1f84400] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_01.wav':
+  Duration: 00:00:11.95, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 0000024fa1f5e040] using SAR=2766/2771
+[libx264 @ 0000024fa1f5e040] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000024fa1f5e040] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 0000024fa1f5e040] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 0000024fa1f41800] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0000024fa1f84700] video:1KiB audio:257KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.454702%
+frame=   11 fps=0.0 q=-1.0 Lsize=     262KiB time=00:00:11.00 bitrate= 194.9kbits/s speed=  25x    
+[libx264 @ 0000024fa1f5e040] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 0000024fa1f5e040] frame P:10    Avg QP:17.80  size:    44
+[libx264 @ 0000024fa1f5e040] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0000024fa1f5e040] mb P  I16..4:  9.9%  0.0%  0.0%  P16..4:  1.5%  0.0%  0.0%  0.0%  0.0%    skip:88.6%
+[libx264 @ 0000024fa1f5e040] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.5% 0.0%
+[libx264 @ 0000024fa1f5e040] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 0000024fa1f5e040] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0000024fa1f5e040] kb/s:0.47
+[aac @ 0000024fa3841e40] Qavg: 43660.281
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_01.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 1: https://www.youtube.com/watch?v=tlzyblo84Z4
+Started subtitle fetch in the background.
+2026-12-15 14:45:25 YouTube is blocking requests from this IP. Stopping.
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 000002bef76f4400] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_02.wav':
+  Duration: 00:00:11.95, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 000002bef76ce040] using SAR=2766/2771
+[libx264 @ 000002bef76ce040] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000002bef76ce040] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 000002bef76ce040] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 000002bef76b1800] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000002bef76f4700] video:1KiB audio:264KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.416160%
+frame=   11 fps=0.0 q=-1.0 Lsize=     269KiB time=00:00:11.00 bitrate= 200.1kbits/s speed=29.2x    
+[libx264 @ 000002bef76ce040] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 000002bef76ce040] frame P:10    Avg QP:17.80  size:    44
+[libx264 @ 000002bef76ce040] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 000002bef76ce040] mb P  I16..4:  9.9%  0.0%  0.0%  P16..4:  1.5%  0.0%  0.0%  0.0%  0.0%    skip:88.6%
+[libx264 @ 000002bef76ce040] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.5% 0.0%
+[libx264 @ 000002bef76ce040] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 000002bef76ce040] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 000002bef76ce040] kb/s:0.47
+[aac @ 000002bef771b000] Qavg: 46486.211
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_02.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 2: https://www.youtube.com/watch?v=JLvcJqMSbsk
+Started subtitle fetch in the background.
+2026-12-15 14:45:36 YouTube is blocking requests from this IP. Stopping.
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 000002264a004400] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_03.wav':
+  Duration: 00:00:11.95, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 0000022649fde040] using SAR=2766/2771
+[libx264 @ 0000022649fde040] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0000022649fde040] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 0000022649fde040] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_03.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 0000022649fc1800] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000002264a004700] video:1KiB audio:272KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.374642%
+frame=   11 fps=0.0 q=-1.0 Lsize=     277KiB time=00:00:11.00 bitrate= 206.1kbits/s speed=32.7x    
+[libx264 @ 0000022649fde040] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 0000022649fde040] frame P:10    Avg QP:17.80  size:    44
+[libx264 @ 0000022649fde040] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0000022649fde040] mb P  I16..4:  9.9%  0.0%  0.0%  P16..4:  1.5%  0.0%  0.0%  0.0%  0.0%    skip:88.6%
+[libx264 @ 0000022649fde040] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.5% 0.0%
+[libx264 @ 0000022649fde040] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 0000022649fde040] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 0000022649fde040] kb/s:0.47
+[aac @ 000002264a12c700] Qavg: 44488.000
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_03.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 3: https://www.youtube.com/watch?v=5M5F46SpyrU
+Started subtitle fetch in the background.
+2026-12-15 14:45:48 YouTube is blocking requests from this IP. Stopping.
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 00000284b71d4400] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_04.wav':
+  Duration: 00:00:11.95, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 00000284b71ae040] using SAR=2766/2771
+[libx264 @ 00000284b71ae040] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000284b71ae040] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 00000284b71ae040] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_04.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 00000284b7191800] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000284b71d4700] video:1KiB audio:278KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.344753%
+frame=   11 fps=0.0 q=-1.0 Lsize=     283KiB time=00:00:11.00 bitrate= 210.6kbits/s speed=29.8x    
+[libx264 @ 00000284b71ae040] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 00000284b71ae040] frame P:10    Avg QP:17.80  size:    44
+[libx264 @ 00000284b71ae040] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 00000284b71ae040] mb P  I16..4:  9.9%  0.0%  0.0%  P16..4:  1.5%  0.0%  0.0%  0.0%  0.0%    skip:88.6%
+[libx264 @ 00000284b71ae040] coded y,uvDC,uvAC intra: 0.0% 0.4% 0.0% inter: 0.0% 0.5% 0.0%
+[libx264 @ 00000284b71ae040] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 00000284b71ae040] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 00000284b71ae040] kb/s:0.47
+[aac @ 00000284b72fca00] Qavg: 28317.076
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_04.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 4: https://www.youtube.com/watch?v=jrUn50QsgXA
+Started subtitle fetch in the background.
+2026-12-15 14:46:01 YouTube is blocking requests from this IP. Stopping.
+he FFmpeg developers
+  built with gcc 14.2.0 (Rev1, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, png_pipe, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\cover.png':
+  Duration: N/A, bitrate: N/A
+  Stream #0:0: Video: png, rgba(pc, gbr/bt709/iec61966-2-1), 1862x956 [SAR 3779:3779 DAR 931:478], 1 fps, 1 tbr, 1 tbn
+[aist#1:0/pcm_s16le @ 00000289acb91800] Guessed Channel Layout: mono
+Input #1, wav, from 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\audio\part_05.wav':
+  Duration: 00:00:03.84, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 00000289acbd53c0] using SAR=2766/2771
+[libx264 @ 00000289acbd53c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000289acbd53c0] profile Constrained Baseline, level 1.1, 4:2:0, 8-bit
+[libx264 @ 00000289acbd53c0] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:-3:-3 analyse=0:0 me=dia subme=0 psy=1 psy_rd=2.00:0.70 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=1 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=40.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_05.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, unknown/bt709/iec61966-2-1, progressive), 320x180 [SAR 38171:38240 DAR 38171:21510], q=2-31, 1 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+      Metadata:
+        encoder         : Lavc61.19.100 aac
+[mp4 @ 00000289acb9d900] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000289acb91b40] video:1KiB audio:81KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.618903%
+frame=    3 fps=0.0 q=-1.0 Lsize=      84KiB time=00:00:03.00 bitrate= 230.1kbits/s speed=16.2x    
+[libx264 @ 00000289acbd53c0] frame I:1     Avg QP:37.00  size:   199
+[libx264 @ 00000289acbd53c0] frame P:2     Avg QP:18.50  size:   164
+[libx264 @ 00000289acbd53c0] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 00000289acbd53c0] mb P  I16..4: 47.5%  0.0%  0.0%  P16..4:  6.9%  0.0%  0.0%  0.0%  0.0%    skip:45.6%
+[libx264 @ 00000289acbd53c0] coded y,uvDC,uvAC intra: 0.0% 0.2% 0.0% inter: 0.2% 3.6% 0.0%
+[libx264 @ 00000289acbd53c0] i16 v,h,dc,p: 92%  0%  8%  0%
+[libx264 @ 00000289acbd53c0] i8c dc,h,v,p: 96%  4%  0%  0%
+[libx264 @ 00000289acbd53c0] kb/s:1.40
+[aac @ 00000289accfc200] Qavg: 51460.582
+wav -> mp4 conversion complete: C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\data\user_files\video\part_05.mp4
+Loaded credentials from C:\Users\nekta\Desktop\code\LLMs-for-Teaching-Support\token.json
+Part 5: https://www.youtube.com/watch?v=arbAM8QNb6A
+Started subtitle fetch in the background.
+2026-12-15 14:46:05 YouTube is blocking requests from this IP. Stopping.

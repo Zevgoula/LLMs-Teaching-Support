@@ -1,6 +1,8 @@
-/* Audio recorder: capture mic, draw waveform, encode WAV, save, start pipeline. */
+/* Audio recorder: capture mic, draw waveform, encode WAV, auto-save 10-minute parts, start pipeline. */
 
-
+// ---------- Config ----------
+const CLIP_DURATION_MS = 2 * 60 * 100; // 10 minutes (use 20 * 1000 for testing)
+const MIN_WAV_SIZE = 100;
 
 // ---------- State ----------
 let isRecording = false;
@@ -9,13 +11,13 @@ let audioStream = null;
 let scriptProcessor = null;
 let analyser = null;
 let animationId = null;
-let audioBuffers = [];
-let recordedWavBlob = null;
+let clipTimerId = null;
+
+let segmentBuffers = []; // audio for the current part
+let partCounter = 0;
 
 // ---------- Elements ----------
 const recordBtn = document.getElementById('recordBtn');
-const saveBtn = document.getElementById('saveBtn');
-const audioPlayback = document.getElementById('audioPlayback');
 const statusMessage = document.getElementById('statusMessage');
 const canvas = document.getElementById('waveformCanvas');
 const ctx = canvas.getContext('2d');
@@ -23,10 +25,21 @@ const ctx = canvas.getContext('2d');
 drawBaseline();
 
 /* Shared across all pages. */
-
 function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    if (sidebar) sidebar.classList.toggle('collapsed');
+    document.getElementById('sidebar')?.classList.toggle('collapsed');
+}
+
+// ---------- Helpers ----------
+function setStatus(message) {
+    statusMessage.innerText = message;
+}
+
+function getCutTimeHHMM(date = new Date()) {
+    return date.toTimeString().slice(0, 5); // "HH:MM"
+}
+
+function partFilename(partNum) {
+    return `part_${String(partNum).padStart(2, '0')}.wav`;
 }
 
 // ---------- Canvas drawing ----------
@@ -43,7 +56,6 @@ function drawBaseline() {
 
 function renderWave() {
     if (!isRecording || !analyser) return;
-
     animationId = requestAnimationFrame(renderWave);
 
     const bufferLength = analyser.frequencyBinCount;
@@ -66,10 +78,8 @@ function renderWave() {
 
     const sliceWidth = canvas.width / bufferLength;
     let x = 0;
-
     for (let i = 0; i < bufferLength; i++) {
-        const v = timeData[i] / 128.0;
-        const y = (v * canvas.height) / 2;
+        const y = ((timeData[i] / 128.0) * canvas.height) / 2;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
         x += sliceWidth;
@@ -80,42 +90,96 @@ function renderWave() {
     ctx.shadowBlur = 0;
 }
 
+// ---------- Upload & pipeline ----------
+async function uploadWav(blob, filename, partNum, cutTime) {
+    const fd = new FormData();
+    fd.append('audio_file', blob, filename);
+    fd.append('part', String(partNum));
+    fd.append('cut_time', cutTime);
+
+    const res = await fetch('/save_recording', { method: 'POST', body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.status !== 'success') {
+        throw new Error(data.message || `Upload failed (${res.status})`);
+    }
+    return data.filename || filename;
+}
+
+async function startPipeline(filename, cutTime) {
+    const res = await fetch('/run_docu_video_pipeline', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename, cut_time: cutTime }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.status !== 'success') {
+        throw new Error(data.message || 'Pipeline could not start');
+    }
+}
+
+/**
+ * Uploads one part and starts the pipeline for it.
+ * Used for automatic parts and for the final partial part on stop.
+ */
+async function uploadAndProcess(blob, partNum, cutTime) {
+    const filename = partFilename(partNum);
+    try {
+        setStatus(`Saving ${filename}...`);
+        const savedName = await uploadWav(blob, filename, partNum, cutTime);
+        setStatus(`Saved ${savedName} (cut ${cutTime}). Starting pipeline...`);
+        await startPipeline(savedName, cutTime);
+        setStatus(`Saved ${savedName} (cut ${cutTime}) and pipeline started.`);
+        return true;
+    } catch (err) {
+        console.error(`Failed processing ${filename}:`, err);
+        setStatus(`Problem with ${filename}: ${err.message}`);
+        return false;
+    }
+}
+
+// ---------- Segmenting ----------
+function flushActiveSegment() {
+    if (!segmentBuffers.length || !audioContext) return;
+
+    const chunk = segmentBuffers;
+    segmentBuffers = [];
+    const wav = exportWAV(chunk, audioContext.sampleRate);
+    if (wav.size < MIN_WAV_SIZE) return;
+
+    partCounter += 1;
+    void uploadAndProcess(wav, partCounter, getCutTimeHHMM());
+}
+
 // ---------- Recording ----------
 async function toggleRecording() {
-    if (isRecording) {
-        stopRecording();
-    } else {
-        await startRecording();
-    }
+    if (isRecording) stopRecording();
+    else await startRecording();
 }
 
 async function startRecording() {
     try {
-        statusMessage.innerText = 'Accessing microphone...';
+        setStatus('Accessing microphone...');
 
         audioStream = await navigator.mediaDevices.getUserMedia({
-            audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }
+            audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
         });
 
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioContext.state === 'suspended') {
-            await audioContext.resume();
-        }
+        if (audioContext.state === 'suspended') await audioContext.resume();
 
         const source = audioContext.createMediaStreamSource(audioStream);
 
-        // Live visualizer
         analyser = audioContext.createAnalyser();
         analyser.fftSize = 2048;
         source.connect(analyser);
 
-        // Raw PCM capture
         scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
-        audioBuffers = [];
+        segmentBuffers = [];
+        partCounter = 0;
 
         scriptProcessor.onaudioprocess = (e) => {
             if (!isRecording) return;
-            audioBuffers.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+            segmentBuffers.push(new Float32Array(e.inputBuffer.getChannelData(0)));
         };
 
         source.connect(scriptProcessor);
@@ -124,52 +188,50 @@ async function startRecording() {
         isRecording = true;
         recordBtn.innerText = '■ Stop Recording';
         recordBtn.classList.add('recording');
-        saveBtn.disabled = true;
-        audioPlayback.style.display = 'none';
-        statusMessage.innerText = 'Recording... speak now.';
+        setStatus(`Recording... speak now (auto-saving every ${CLIP_DURATION_MS / 60000} min).`);
+
+        clearInterval(clipTimerId);
+        clipTimerId = setInterval(flushActiveSegment, CLIP_DURATION_MS);
 
         renderWave();
     } catch (err) {
         console.error(err);
-        statusMessage.innerText = 'Microphone error: ' + err.message;
+        setStatus('Microphone error: ' + err.message);
     }
 }
 
 function stopRecording() {
     isRecording = false;
+    clearInterval(clipTimerId);
+    clipTimerId = null;
+    cancelAnimationFrame(animationId);
 
-    if (animationId) cancelAnimationFrame(animationId);
     if (scriptProcessor) scriptProcessor.disconnect();
-    if (audioStream) audioStream.getTracks().forEach(t => t.stop());
+    if (audioStream) audioStream.getTracks().forEach((t) => t.stop());
 
-    const sampleRate = audioContext.sampleRate;
+    const sampleRate = audioContext ? audioContext.sampleRate : 44100;
+
+    // Upload the final partial part so nothing depends on a manual save.
+    if (segmentBuffers.length) {
+        const blob = exportWAV(segmentBuffers, sampleRate);
+        segmentBuffers = [];
+        if (blob.size >= MIN_WAV_SIZE) {
+            partCounter += 1;
+            void uploadAndProcess(blob, partCounter, getCutTimeHHMM());
+        }
+    }
+
     if (audioContext && audioContext.state !== 'closed') audioContext.close();
 
     recordBtn.innerText = '● Start Recording';
     recordBtn.classList.remove('recording');
     drawBaseline();
-
-    recordedWavBlob = exportWAV(audioBuffers, sampleRate);
-
-    if (recordedWavBlob.size < 100) {
-        statusMessage.innerText = 'No audio detected. Please check microphone settings.';
-        return;
-    }
-
-    audioPlayback.src = URL.createObjectURL(recordedWavBlob);
-    audioPlayback.style.display = 'block';
-    audioPlayback.load();
-
-    saveBtn.disabled = false;
-    statusMessage.innerText =
-        `Recording ready (${(recordedWavBlob.size / 1024).toFixed(1)} KB). Click 'Save Recording' to keep it.`;
+    setStatus('Recording stopped.');
 }
 
 // ---------- WAV encoding ----------
 function exportWAV(buffers, sampleRate) {
-    let totalLength = 0;
-    for (const b of buffers) totalLength += b.length;
-
+    const totalLength = buffers.reduce((sum, b) => sum + b.length, 0);
     const merged = new Float32Array(totalLength);
     let offset = 0;
     for (const b of buffers) {
@@ -177,27 +239,24 @@ function exportWAV(buffers, sampleRate) {
         offset += b.length;
     }
 
-    const wavBuffer = new ArrayBuffer(44 + merged.length * 2);
-    const view = new DataView(wavBuffer);
+    const view = new DataView(new ArrayBuffer(44 + totalLength * 2));
 
     writeString(view, 0, 'RIFF');
-    view.setUint32(4, 36 + merged.length * 2, true);
+    view.setUint32(4, 36 + totalLength * 2, true);
     writeString(view, 8, 'WAVE');
-
     writeString(view, 12, 'fmt ');
-    view.setUint32(16, 16, true);
+    view.setUint32(16, 16, true);             // fmt chunk size
     view.setUint16(20, 1, true);              // PCM
     view.setUint16(22, 1, true);              // mono
     view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);             // 16-bit
-
+    view.setUint32(28, sampleRate * 2, true); // byte rate
+    view.setUint16(32, 2, true);              // block align
+    view.setUint16(34, 16, true);             // bits per sample
     writeString(view, 36, 'data');
-    view.setUint32(40, merged.length * 2, true);
+    view.setUint32(40, totalLength * 2, true);
 
     let index = 44;
-    for (let i = 0; i < merged.length; i++, index += 2) {
+    for (let i = 0; i < totalLength; i++, index += 2) {
         const s = Math.max(-1, Math.min(1, merged[i]));
         view.setInt16(index, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
     }
@@ -208,63 +267,5 @@ function exportWAV(buffers, sampleRate) {
 function writeString(view, offset, string) {
     for (let i = 0; i < string.length; i++) {
         view.setUint8(offset + i, string.charCodeAt(i));
-    }
-}
-
-// ---------- Saving + pipeline ----------
-async function startPipeline(filename) {
-    statusMessage.innerText = `✅ Saved to project: recordings/${filename}. Starting docu_video_pipeline...`;
-    try {
-        const res = await fetch('/run_docu_video_pipeline', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filename })
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok || data.status !== 'success') {
-            console.error('Pipeline error:', data);
-            statusMessage.innerText =
-                `⚠️ Audio saved, but the pipeline could not start: ${data.message || 'Unknown error'}`;
-        } else {
-            statusMessage.innerText =
-                `✅ Saved to project: recordings/${filename} and pipeline started successfully.`;
-        }
-    } catch (err) {
-        console.error('Pipeline request error:', err);
-        statusMessage.innerText = '⚠️ Audio saved, but the pipeline request failed.';
-    }
-}
-
-async function saveAudio() {
-    if (!recordedWavBlob) return;
-
-    saveBtn.disabled = true;
-    statusMessage.innerText = 'Saving to project...';
-
-    const fd = new FormData();
-    fd.append('audio_file', recordedWavBlob, 'recording.wav');
-
-    try {
-        const res = await fetch('/save_recording', { method: 'POST', body: fd });
-
-        if (!res.ok) {
-            console.error('Server error response:', await res.text());
-            statusMessage.innerText =
-                `Error (${res.status}): Make sure you restarted app.py after saving the changes.`;
-            return;
-        }
-
-        const data = await res.json();
-        if (data.status === 'success') {
-            await startPipeline(data.filename);
-        } else {
-            statusMessage.innerText = `❌ Error: ${data.message || 'Could not save file'}`;
-        }
-    } catch (err) {
-        console.error('Save error:', err);
-        statusMessage.innerText = 'Network error: ' + err.message;
-    } finally {
-        saveBtn.disabled = false;
     }
 }

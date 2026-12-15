@@ -11,6 +11,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 import json
+
+import re
 import quiz as quiz_gen
 from flask import Flask, jsonify, render_template, request
 import config
@@ -215,9 +217,16 @@ def save_recording():
         return jsonify({"status": "error", "message": "No audio file received"}), 400
 
     audio_file = request.files["audio_file"]
-    #timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    #filename = f"recording_{timestamp}.wav"
-    filename = f"recording.wav"
+    raw_part = (request.form.get("part") or "").strip()
+    uploaded_name = Path(audio_file.filename or "").name
+
+    if raw_part.isdigit() and int(raw_part) > 0:
+        filename = f"part_{int(raw_part):02d}.wav"
+    elif re.fullmatch(r"part_\d+\.wav", uploaded_name, flags=re.IGNORECASE):
+        filename = uploaded_name.lower()
+    else:
+        filename = "recording.wav"
+
     save_path = config.USER_FILES_DIR / "audio" / filename
     save_path.parent.mkdir(parents=True, exist_ok=True)
 

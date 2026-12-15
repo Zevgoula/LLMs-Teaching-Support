@@ -1,43 +1,23 @@
+import json
 import time
 from datetime import datetime
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-LOG_FILE = ROOT / "subs.log"
 
 from youtube_transcript_api import (
     IpBlocked,
     NoTranscriptFound,
     RequestBlocked,
     TranscriptsDisabled,
-    VideoUnavailable,
     YouTubeTranscriptApi,
 )
 
+ROOT = Path(__file__).resolve().parent.parent
+LOG_FILE = ROOT / "subs.log"
+VIDEO_IDS_PATH = ROOT / "data" / "user_files" / "audio" / "video_ids.json"
+OUTPUT_FILE = VIDEO_IDS_PATH.parent / "yt_transcript.txt"
+
 LANGUAGES = ["el", "en"]  # Greek first, then English as fallback
-POLL_SECONDS = 2 * 60          # check every 2 minutes
-TIMEOUT_SECONDS = 3 * 60 * 60  # give up after 3 hours
-OUTPUT_FILE = "yt_transcript.txt"
 
-
-def read_video_id(path="yt_video_id.txt"):
-    with open(path, "r", encoding="utf-8") as f:
-        video_id = f.read().strip()
-    if not video_id:
-        raise ValueError(f"{path} is empty. Please upload a video first.")
-    return video_id
-
-def fetch_if_ready(ytt, video_id):
-    transcript_list = ytt.list(video_id)
-    try:
-        transcript = transcript_list.find_generated_transcript(LANGUAGES)
-    except NoTranscriptFound:
-        transcript = transcript_list.find_manually_created_transcript(LANGUAGES)
-    return transcript.fetch()
-
-
-def is_still_processing(exc):
-    return "processing this video" in str(exc).lower()
 
 def log(message):
     line = f"{datetime.now():%Y-%m-%d %H:%M:%S} {message}"
@@ -46,41 +26,42 @@ def log(message):
         f.write(line + "\n")
 
 
-def reset_log():
-    LOG_FILE.write_text("", encoding="utf-8")
+def fetch_text(ytt, video_id):
+    transcript_list = ytt.list(video_id)
+    try:
+        transcript = transcript_list.find_generated_transcript(LANGUAGES)
+    except NoTranscriptFound:
+        transcript = transcript_list.find_manually_created_transcript(LANGUAGES)
+    return " ".join(s.text for s in transcript.fetch())
 
 
 def main():
-    reset_log()
-    video_id = read_video_id()
+    LOG_FILE.write_text("", encoding="utf-8")
+    entries = sorted(json.loads(VIDEO_IDS_PATH.read_text(encoding="utf-8")),
+                     key=lambda e: e["part"])
     ytt = YouTubeTranscriptApi()
-    deadline = time.monotonic() + TIMEOUT_SECONDS
 
-    while True:
-        try:
-            entries = fetch_if_ready(ytt, video_id)
-            with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-                for entry in entries:
-                    f.write(entry.text + "\n")
-            log(f"Transcript saved to {OUTPUT_FILE}")
-            return
-        except (IpBlocked, RequestBlocked):
-            log("YouTube is blocking requests from this IP. Stopping.")
-            return
-        except Exception as e:
-            if is_still_processing(e):
-                log("Video still processing, checking again later...")
-            elif isinstance(e, TranscriptsDisabled) and not is_still_processing(e):
-                # Only stop when the video has finished processing
-                log("Transcripts are disabled for this video. Stopping.")
-                return
-            else:
-                log(f"Temporary error, will retry: {e}")
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
+        for entry in entries:
+            part, vid = entry["part"], entry["video_id"]
+            try:
+                text = fetch_text(ytt, vid)
+                log(f"part {part:02d}: transcript fetched.")
+            except (IpBlocked, RequestBlocked):
+                log("Blocked by YouTube. Stopping.")
+                text = "[blocked]"
+                out.write(f"=== part_{part:02d} ({entry['url']}) ===\n{text}\n\n")
+                break
+            except (TranscriptsDisabled, NoTranscriptFound) as exc:
+                log(f"part {part:02d}: no transcript ({exc.__class__.__name__}).")
+                text = "[transcript unavailable]"
+            except Exception as exc:
+                log(f"part {part:02d}: error: {exc}")
+                text = "[error]"
+            out.write(f"=== part_{part:02d} ({entry['url']}) ===\n{text}\n\n")
 
-        if time.monotonic() > deadline:
-            log("Timed out waiting for captions.")
-            return
-        time.sleep(POLL_SECONDS)
+    log(f"Wrote {OUTPUT_FILE}")
+
 
 if __name__ == "__main__":
     main()
