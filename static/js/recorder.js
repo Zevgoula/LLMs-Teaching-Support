@@ -1,7 +1,9 @@
 /* Audio recorder: capture mic, draw waveform, encode WAV, auto-save 10-minute parts, start pipeline. */
 
 // ---------- Config ----------
-const CLIP_DURATION_MS = 2 * 60 * 100; // 10 minutes (use 20 * 1000 for testing)
+const CLIP_DURATION_MS = 10 * 60 * 1000; // 10 minutes
+//const CLIP_DURATION_MS = 20 * 1000; // testing only
+
 const MIN_WAV_SIZE = 100;
 
 // ---------- State ----------
@@ -24,7 +26,7 @@ const ctx = canvas.getContext('2d');
 
 drawBaseline();
 
-/* Shared across all pages. */
+
 function toggleSidebar() {
     document.getElementById('sidebar')?.classList.toggle('collapsed');
 }
@@ -42,7 +44,7 @@ function partFilename(partNum) {
     return `part_${String(partNum).padStart(2, '0')}.wav`;
 }
 
-// ---------- Canvas drawing ----------
+// ---------- Waveform drawing ----------
 function drawBaseline() {
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -161,7 +163,7 @@ async function startRecording() {
         setStatus('Accessing microphone...');
 
         audioStream = await navigator.mediaDevices.getUserMedia({
-            audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+            audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true }
         });
 
         audioContext = new (window.AudioContext || window.webkitAudioContext)();

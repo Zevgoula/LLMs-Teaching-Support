@@ -26,8 +26,7 @@ app.secret_key = config.SECRET_KEY
 with app.app_context():
     init_db()
 
-#: Widest sensible cap for an upload (Gemini's inline limit is 50 MB).
-app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024  # room for 10-minute WAV audio parts (~58 MB)
 
 #: The demo supports a single active tutoring session, kept in memory.
 _chat_session = None
