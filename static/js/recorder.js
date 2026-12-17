@@ -1,8 +1,8 @@
 /* Audio recorder: capture mic, draw waveform, encode WAV, auto-save 10-minute parts, start pipeline. */
 
 // ---------- Config ----------
-const CLIP_DURATION_MS = 10 * 60 * 1000; // 10 minutes
-//const CLIP_DURATION_MS = 20 * 1000; // testing only
+//const CLIP_DURATION_MS = 10 * 60 * 1000; // 10 minutes
+const CLIP_DURATION_MS = 20 * 1000; // testing only 20 seconds
 
 const MIN_WAV_SIZE = 100;
 
@@ -160,6 +160,12 @@ async function toggleRecording() {
 
 async function startRecording() {
     try {
+        setStatus('Clearing previous lecture...');
+        const resetRes = await fetch('/reset_lecture', { method: 'POST' });
+        if (!resetRes.ok) {
+            throw new Error('Could not clear the previous lecture.');
+        }
+
         setStatus('Accessing microphone...');
 
         audioStream = await navigator.mediaDevices.getUserMedia({
@@ -198,7 +204,7 @@ async function startRecording() {
         renderWave();
     } catch (err) {
         console.error(err);
-        setStatus('Microphone error: ' + err.message);
+        setStatus('Error: ' + err.message);
     }
 }
 

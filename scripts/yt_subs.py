@@ -15,6 +15,20 @@ LANGUAGES = ["el", "en"]
 POLL_SECONDS = 2 * 60
 TIMEOUT_SECONDS = 1 * 60 * 60   # give up on a part after 1 hour
 TIMESTAMP_RE = re.compile(r"^\d+$|-->")
+CUE_TIMING_RE = re.compile(r"\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->")
+
+
+def srt_to_lines(raw):
+    """Turn SRT bytes into one line per cue, like YouTube's on-screen captions."""
+    text = raw.decode("utf-8", "replace").replace("\r\n", "\n")
+    cues = []
+    for block in text.split("\n\n"):
+        lines = [l.strip() for l in block.split("\n") if l.strip()]
+        # Drop the cue index and the timing line, keep the caption text.
+        lines = [l for l in lines if not l.isdigit() and not CUE_TIMING_RE.search(l)]
+        if lines:
+            cues.append(" ".join(lines))
+    return "\n".join(cues)
 
 
 def log(message):
@@ -42,10 +56,17 @@ def find_asr_track(youtube, video_id):
     return asr[0] if asr else None
 
 
-def srt_to_text(raw):
-    lines = [l.strip() for l in raw.decode("utf-8", "replace").splitlines()]
-    return " ".join(l for l in lines if l and not TIMESTAMP_RE.search(l))
-
+def srt_to_lines(raw):
+    """Turn SRT bytes into one line per cue, like YouTube's on-screen captions."""
+    text = raw.decode("utf-8", "replace").replace("\r\n", "\n")
+    cues = []
+    for block in text.split("\n\n"):
+        lines = [l.strip() for l in block.split("\n") if l.strip()]
+        # Drop the cue index and the timing line, keep the caption text.
+        lines = [l for l in lines if not l.isdigit() and not CUE_TIMING_RE.search(l)]
+        if lines:
+            cues.append(" ".join(lines))
+    return "\n".join(cues)
 
 def wait_for_subs(youtube, video_id, part):
     """Poll until the ASR track exists, then download it once. Returns text or None."""
@@ -56,7 +77,7 @@ def wait_for_subs(youtube, video_id, part):
                 track = find_asr_track(youtube, video_id)
                 if track:
                     raw = youtube.captions().download(id=track["id"], tfmt="srt").execute()
-                    return srt_to_text(raw)
+                    return srt_to_lines(raw)
                 log(f"part {part:02d}: processed, captions not generated yet.")
             else:
                 log(f"part {part:02d}: still processing on YouTube.")
@@ -66,6 +87,14 @@ def wait_for_subs(youtube, video_id, part):
     log(f"part {part:02d}: timed out.")
     return None
 
+def last_part_number():
+    """Highest part number among the part_NN.wav files in the audio folder."""
+    numbers = []
+    for path in VIDEO_IDS_PATH.parent.glob("part_*.wav"):
+        match = re.fullmatch(r"part_(\d+)\.wav", path.name, re.IGNORECASE)
+        if match:
+            numbers.append(int(match.group(1)))
+    return max(numbers) if numbers else None
 
 def main():
     LOG_FILE.write_text("", encoding="utf-8")
@@ -89,12 +118,17 @@ def main():
             texts[part] = text
             log(f"part {part:02d}: captions saved.")
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
-        for entry in entries:
-            part = entry["part"]
-            text = texts.get(part, "[transcript pending]")
-            out.write(f"=== part_{part:02d} ({entry['url']}) ===\n{text}\n\n")
-    log(f"Wrote {OUTPUT_FILE}")
+    last_on_disk = last_part_number()
+    missing = [e["part"] for e in entries if e["part"] not in texts]
+
+    if last_on_disk is None or last_on_disk not in texts:
+        log("Last part not finished yet, combined file not written.")
+    elif missing:
+        log(f"Last part is done but parts {missing} are missing, combined file not written.")
+    else:
+        combined = "\n".join(texts[e["part"]] for e in entries)
+        OUTPUT_FILE.write_text(combined, encoding="utf-8")
+        log(f"Wrote {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

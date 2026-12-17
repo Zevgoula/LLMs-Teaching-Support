@@ -11,6 +11,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 import json
+import shutil  # add to the imports at the top
+
 
 import re
 import quiz as quiz_gen
@@ -27,6 +29,8 @@ with app.app_context():
     init_db()
 
 app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024  # room for 10-minute WAV audio parts (~58 MB)
+AUDIO_DIR = config.USER_FILES_DIR / "audio"
+VIDEO_DIR = config.USER_FILES_DIR / "video"
 
 #: The demo supports a single active tutoring session, kept in memory.
 _chat_session = None
@@ -73,6 +77,20 @@ def recorder():
 @app.route("/prof_recordings")
 def prof_recordings():
     return render_template("prof_recordings.html", courses=config.RECORDINGS)
+
+@app.route("/reset_lecture", methods=["POST"])
+def reset_lecture():
+    """Clear the previous lecture's files: IDs, transcript, subtitle cache, and all part media."""
+    for path in (AUDIO_DIR / "video_ids.json", AUDIO_DIR / "yt_transcript.txt"):
+        path.unlink(missing_ok=True)
+    shutil.rmtree(AUDIO_DIR / "subs", ignore_errors=True)
+
+    for folder in (AUDIO_DIR, VIDEO_DIR):
+        for path in folder.glob("part_*.*"):
+            if path.suffix.lower() in (".wav", ".mp4"):
+                path.unlink(missing_ok=True)
+
+    return jsonify({"status": "success", "message": "Previous lecture cleared."}), 200
 
 @app.route("/quiz")
 def quiz():

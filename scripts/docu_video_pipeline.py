@@ -128,13 +128,6 @@ def part_number_from_title(title):
     return int(matches[0])
 
 
-def reset_lecture_outputs():
-    """Clear the previous lecture's IDs, transcript, and subtitle cache."""
-    audio_dir = VIDEO_IDS_PATH.parent
-    for path in (VIDEO_IDS_PATH, audio_dir / "yt_transcript.txt"):
-        path.unlink(missing_ok=True)
-    shutil.rmtree(audio_dir / "subs", ignore_errors=True)
-
 def save_video_id(part_num, video_id, title):
     """Store the entry keyed only by the part number read from the title."""
     VIDEO_IDS_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -187,8 +180,6 @@ def main():
     # The only source of the part number is the title YouTube stored.
     title_on_yt = fetch_video_title(youtube, video_id)
     part_num = part_number_from_title(title_on_yt)
-    if "part_01" in args.audio.name:
-        reset_lecture_outputs()
     save_video_id(part_num, video_id, title_on_yt)
     print(f"Part {part_num}: https://www.youtube.com/watch?v={video_id}")
 
