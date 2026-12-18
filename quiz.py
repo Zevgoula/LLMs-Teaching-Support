@@ -157,19 +157,18 @@ def generate_quiz(source: str, professor_topics: list[str], n: int) -> list[dict
         print(f"Warning: asked for {n} questions, got {len(quiz)}")
     return [shuffle_options(q) for q in quiz]
 
+def generate_and_save_quiz(lecture_dir: Path, professor_topics: list[str] | None = None, num_questions: int = 5) -> list[dict]:
+    topics = professor_topics if professor_topics is not None else []
+    combined_path = lecture_dir / "combined.txt"
+    merged_path = lecture_dir / "slides_merged.json"
+    output_path = lecture_dir / "quiz.json"
 
-if __name__ == "__main__":
-    # Set these per run
-    PROFESSOR_TOPICS = [
-        "what is a tuple",
-        "which of the following is not mutable",
-    ]
-    NUM_QUESTIONS = 5
-
-    source = load_source(COMBINED_PATH)
-    quiz = generate_quiz(source, PROFESSOR_TOPICS, NUM_QUESTIONS)
-    slides = json.loads((LECTURE_DIR / "slides_merged.json").read_text(encoding="utf-8"))
+    source = load_source(combined_path)
+    quiz = generate_quiz(source, topics, num_questions)
+    slides = json.loads(merged_path.read_text(encoding="utf-8")) if merged_path.is_file() else []
     quiz = attach_evidence(quiz, source, slides)
 
-    OUTPUT_PATH.write_text(json.dumps(quiz, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Saved {len(quiz)} questions to {OUTPUT_PATH}")
+    output_path.write_text(json.dumps(quiz, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {len(quiz)} questions to {output_path}")
+    return quiz
+

@@ -7,12 +7,12 @@ import re
 import sys
 
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parent
 legacy_path = BASE_DIR / "myenv" / "api_key" / "api_key.txt"
+
 if not legacy_path.exists():
     sys.exit(f"API key file not found: {legacy_path}")
 API_KEY = legacy_path.read_text(encoding="utf-8").strip()
-
 
 MODEL = "gemini-2.5-flash"
 
@@ -117,9 +117,15 @@ def build_document(lines: list[str], slides: list[dict], starts: list[dict]) -> 
     return "\n\n".join(out)
 
 
-def main():
+def merge_slides_and_transcript(transcript_path: Path = None, out_dir: Path = None) -> Path:
+
+    if transcript_path is None:
+        print("No transcript path provided, using default.")
+    if out_dir is None:
+        print("No output directory provided, using default.")   
+
     out_dir = Path("C:/Users/nekta/Desktop/code/LLMs-for-Teaching-Support/tests/out/lecture_01")
-    transcript_path = Path("C:/Users/nekta/Desktop/code/LLMs-for-Teaching-Support/yt_transcript.txt")
+    transcript_path = Path("C:/Users/nekta/Desktop/code/LLMs-for-Teaching-Support/data/user_files/audio/yt_transcript.txt")
 
     slides = json.loads((out_dir / "slides_merged.json").read_text(encoding="utf-8"))
     lines = read_transcript(transcript_path)
@@ -136,6 +142,4 @@ def main():
     (out_dir / "starts.json").write_text(json.dumps(starts, indent=2), encoding="utf-8")
     print(f"Saved -> {out_file.resolve()}")
 
-
-if __name__ == "__main__":
-    main()
+    return out_file

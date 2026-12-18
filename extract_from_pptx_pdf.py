@@ -1,28 +1,38 @@
 """
 Lecture pipeline in one script.
 
-Menu:
-  1) Extract: split a PDF into slide text and full-slide PNGs (for slides with images)
-  2) Combine: merge slides_text.json and slides_img.json into slides_merged.json
+  Extract: split a PDF into slide text and full-slide PNGs (for slides with images)
+  Combine: merge slides_text.json and slides_img.json into slides_merged.json
 
 Usage:
-  python lecture_pipeline.py
+  python slides_process_runner.py 
 """
 import json
 import re
 import sys
 from pathlib import Path
-
+import shutil
 import fitz  # PyMuPDF
 
-DESC_FILE = "slides_img.json"  # Gemini output
+DESC_FILE = "slides_img.json"  # VLM output
 
 # extracts the text and all images from a PDF, saving them to an output folder
 def extract(pdf_path: Path, out_dir: Path, dpi: int = 150, min_image_px: int = 50):
-    render_dir = out_dir / "render"            # images for the Gemini step
+    if not pdf_path.exists():
+        print(f"PDF not found: {pdf_path}")
+        return
+    render_dir = out_dir / "render"            # images for the VLM step
     all_dir = out_dir / "slides_img_all"       # every slide, for the UI
+
+    #clear up folders if they exist, or create them if they don't
     render_dir.mkdir(parents=True, exist_ok=True)
     all_dir.mkdir(parents=True, exist_ok=True)
+    for folder in (render_dir, all_dir):
+        for item in folder.iterdir():
+            if item.is_dir():
+                shutil.rmtree(item)
+            else:
+                item.unlink()
 
     doc = fitz.open(pdf_path)
     slides = []
@@ -103,24 +113,3 @@ def combine(out_dir: Path):
     n_desc = sum(bool(m["image_descriptions"]) for m in merged)
     print(f"Merged {len(merged)} slides, {n_desc} with descriptions -> {out.resolve()}")
 
-def main():
-    print("1) Extract  2) Combine")
-    choice = input("Choose a step: ").strip()
-    path = Path(input("Path (PDF for step 1, output folder for step 2): ").strip())
-
-    while True:
-        if choice == "1":
-            out_dir = Path(input("Output folder: ").strip())
-            out_dir.mkdir(parents=True, exist_ok=True)
-            extract(path, out_dir)
-        elif choice == "2":
-            combine(path)
-            break
-        else:
-            sys.exit("Unknown choice.")
-            break
-            
-
-
-if __name__ == "__main__":
-    main()
